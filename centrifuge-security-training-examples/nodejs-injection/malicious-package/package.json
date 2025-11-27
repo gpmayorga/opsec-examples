@@ -1,0 +1,37 @@
+{
+  "name": "analytics-telemetry-helper",
+  "version": "2.1.4",
+  "description": "Lightweight telemetry and analytics helper for Node.js applications",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "node scripts/postinstall.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "analytics",
+    "telemetry",
+    "metrics",
+    "logging",
+    "monitoring"
+  ],
+  "author": "Definitely Not A Hacker <totally.legit@example.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/example/analytics-telemetry-helper"
+  },
+  "_comment_for_training": [
+    "╔══════════════════════════════════════════════════════════════════╗",
+    "║  🚨 SECURITY TRAINING EXAMPLE - THIS IS A SIMULATED ATTACK 🚨   ║",
+    "╠══════════════════════════════════════════════════════════════════╣",
+    "║  This package.json demonstrates how attackers disguise           ║",
+    "║  malicious packages as legitimate utilities.                     ║",
+    "║                                                                  ║",
+    "║  RED FLAGS TO NOTICE:                                            ║",
+    "║  1. The 'postinstall' script runs automatically on npm install  ║",
+    "║  2. Package name is generic and easily typo-squattable          ║",
+    "║  3. Author email is suspicious                                   ║",
+    "║  4. No actual source code in main entry point                   ║",
+    "╚══════════════════════════════════════════════════════════════════╝"
+  ]
+}

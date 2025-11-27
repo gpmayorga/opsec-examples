@@ -1,0 +1,80 @@
+{
+    // ╔══════════════════════════════════════════════════════════════════════════╗
+    // ║  VS CODE DEV CONTAINER - ISOLATED NPM INJECTION DEMO                     ║
+    // ╠══════════════════════════════════════════════════════════════════════════╣
+    // ║  This dev container provides a safe, isolated environment for running    ║
+    // ║  the npm supply chain attack demonstration.                              ║
+    // ║                                                                          ║
+    // ║  Usage:                                                                  ║
+    // ║  1. Open this folder in VS Code                                          ║
+    // ║  2. Click "Reopen in Container" when prompted                            ║
+    // ║  3. Run the demo commands in the integrated terminal                     ║
+    // ╚══════════════════════════════════════════════════════════════════════════╝
+    
+    "name": "NPM Injection Security Demo",
+    
+    // Use the Dockerfile in this directory
+    "dockerFile": "Dockerfile",
+    
+    // Security: Don't mount the host's home directory
+    "workspaceMount": "",
+    "workspaceFolder": "/app",
+    
+    // Run as non-root user for security
+    "remoteUser": "demouser",
+    
+    // Container environment variables (fake credentials for demo)
+    "containerEnv": {
+        "AWS_ACCESS_KEY_ID": "DEMO_ACCESS_KEY_NOT_REAL",
+        "AWS_SECRET_ACCESS_KEY": "demo_secret_key_not_real",
+        "GITHUB_TOKEN": "ghp_demoToken1234567890NotReal",
+        "NPM_TOKEN": "npm_demoTokenNotReal123456",
+        "PRIVATE_KEY": "0xDEMO_PRIVATE_KEY_FOR_TRAINING",
+        "DEMO_MODE": "true"
+    },
+    
+    // VS Code settings inside the container
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "sh",
+                "editor.fontSize": 14,
+                "workbench.colorTheme": "Default Dark+"
+            },
+            "extensions": [
+                // Helpful extensions for the demo
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode"
+            ]
+        }
+    },
+    
+    // Message to display when container starts
+    "postCreateCommand": "echo '\\n🛡️  Security Training Container Ready!\\n\\nRun: cd /app/malicious-package && npm install\\n'",
+    
+    // Security features
+    "features": {},
+    
+    // Don't give the container too many privileges
+    "runArgs": [
+        // No network access (comment out if you need to demo network exfil)
+        // "--network=none",
+        
+        // Read-only root filesystem (for extra security)
+        // "--read-only",
+        
+        // Don't allow privilege escalation
+        "--security-opt=no-new-privileges:true",
+        
+        // Drop all capabilities
+        "--cap-drop=ALL"
+    ],
+    
+    // Don't forward any ports
+    "forwardPorts": [],
+    
+    // Prevent automatic port forwarding
+    "otherPortsAttributes": {
+        "onAutoForward": "ignore"
+    }
+}

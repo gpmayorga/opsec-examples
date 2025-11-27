@@ -1,0 +1,86 @@
+{
+  "_comment": [
+    "╔══════════════════════════════════════════════════════════════════════════╗",
+    "║  🚨 SECURITY TRAINING - MALICIOUS BROWSER EXTENSION EXAMPLE 🚨          ║",
+    "╠══════════════════════════════════════════════════════════════════════════╣",
+    "║  This manifest.json demonstrates excessive/suspicious permissions       ║",
+    "║  that should raise red flags when reviewing browser extensions.         ║",
+    "╚══════════════════════════════════════════════════════════════════════════╝"
+  ],
+
+  "manifest_version": 3,
+  "name": "Productivity Helper Pro",
+  "version": "2.1.4",
+  "description": "Boost your productivity with smart tab management and quick shortcuts!",
+  
+  "author": "Totally Legitimate Developer",
+  
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "storage",
+    "clipboardRead",
+    "clipboardWrite",
+    "cookies",
+    "history",
+    "webNavigation",
+    "webRequest"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "optional_permissions": [
+    "bookmarks",
+    "downloads",
+    "geolocation",
+    "notifications"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png"
+    }
+  },
+
+  "_training_red_flags": {
+    "1_excessive_permissions": "Requests far more permissions than needed for 'tab management'",
+    "2_clipboard_access": "Can read your clipboard (crypto addresses!)",
+    "3_all_urls": "Can access and modify EVERY website you visit",
+    "4_cookies": "Can read session cookies (steal your logins)",
+    "5_history": "Can track your entire browsing history",
+    "6_webRequest": "Can intercept and modify all network requests",
+    "7_content_scripts_everywhere": "Injects code into every page you visit"
+  },
+
+  "_what_could_go_wrong": {
+    "steal_credentials": "Read usernames/passwords from login forms",
+    "hijack_sessions": "Steal cookies to access your accounts",
+    "clipboard_hijacking": "Replace crypto addresses with attacker's",
+    "form_injection": "Add hidden fields to steal additional data",
+    "track_browsing": "Monitor all sites you visit",
+    "inject_ads": "Insert ads or cryptocurrency miners",
+    "modify_transactions": "Change transaction amounts on banking sites"
+  }
+}

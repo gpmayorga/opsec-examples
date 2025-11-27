@@ -1,0 +1,46 @@
+MIT License
+
+Copyright (c) 2024 Centrifuge Security Training
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+DISCLAIMER FOR SECURITY TRAINING MATERIALS
+
+The code and examples in this repository are provided for EDUCATIONAL PURPOSES
+ONLY. They demonstrate common attack techniques to help engineers understand
+and defend against security threats.
+
+All examples are designed to be SAFE to run:
+- No data is exfiltrated to external servers
+- No files are permanently modified or deleted
+- All malicious actions are simulated with clear documentation
+
+NEVER use these techniques maliciously. Using these patterns for unauthorized
+access, data theft, or any harmful purpose is illegal and unethical.
+
+By using this repository, you agree to:
+1. Only use these materials for authorized security training
+2. Not modify these examples to perform actual attacks
+3. Not use these techniques against systems without explicit permission
+4. Take responsibility for any modifications you make to these materials
+
+The authors and maintainers of this repository are not responsible for any
+misuse of these educational materials.
